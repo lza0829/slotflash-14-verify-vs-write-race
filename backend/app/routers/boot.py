@@ -1,7 +1,7 @@
 from __future__ import annotations
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from app.db import db
+from app.db import db, db_read
 from app.services.common import now_iso
 
 router = APIRouter(tags=["启动链"])
@@ -19,7 +19,7 @@ class BootColorBody(BaseModel):
 
 @router.get("/启动链")
 def list_boot():
-    with db() as conn:
+    with db_read() as conn:
         rows = conn.execute(
             """
             SELECT c.board_id, b.name AS board_name, b.active_slot, c.pending_slot,

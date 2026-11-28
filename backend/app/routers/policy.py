@@ -1,7 +1,7 @@
 from __future__ import annotations
 from fastapi import APIRouter
 from pydantic import BaseModel
-from app.db import db
+from app.db import db, db_read
 from app.services.common import now_iso
 
 router = APIRouter(tags=["回退拨"])
@@ -14,7 +14,7 @@ class PolicyBody(BaseModel):
 
 @router.get("/回退拨")
 def get_policy():
-    with db() as conn:
+    with db_read() as conn:
         row = conn.execute("SELECT mode, hold_sec FROM rollback_policy WHERE id=1").fetchone()
         return dict(row)
 
